@@ -1,10 +1,11 @@
 // Public company website at /
-import { Cormorant_Garamond, Jost } from 'next/font/google';
+import { Cinzel, Cormorant_Garamond, Jost } from 'next/font/google';
 import { createClient } from '@supabase/supabase-js';
 import { SUPABASE_KEY, SUPABASE_URL } from '@/lib/env';
 import Site from '@/components/site/Site';
 
 const serif = Cormorant_Garamond({ subsets: ['latin'], weight: ['300', '400', '500', '600'], style: ['normal', 'italic'], variable: '--font-serif', display: 'swap' });
+const display = Cinzel({ subsets: ['latin'], weight: ['400', '500', '600'], variable: '--font-display', display: 'swap' });
 const sans = Jost({ subsets: ['latin'], weight: ['300', '400', '500', '600'], variable: '--font-sans', display: 'swap' });
 
 export const revalidate = 60; // refresh website content every minute
@@ -34,7 +35,7 @@ export async function generateMetadata() {
 export default async function Home() {
   const site = await loadSite();
   return (
-    <div className={`${serif.variable} ${sans.variable}`}>
+    <div className={`${serif.variable} ${sans.variable} ${display.variable}`}>
       <Site site={site} />
     </div>
   );

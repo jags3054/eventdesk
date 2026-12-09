@@ -115,7 +115,7 @@ export default function WebsitePage() {
         <Card title="Top of the home page">
           <div className="grid gap-4 md:grid-cols-2">
             <div className="space-y-4">
-              <Field label="Main heading" hint="Leave empty for: Celebrations crafted with elegance"><Input value={form.site_hero_title} onChange={set('site_hero_title')} /></Field>
+              <Field label="Main heading" hint="Shown under the gold name. Leave empty for: Where love meets grandeur"><Input value={form.site_hero_title} onChange={set('site_hero_title')} /></Field>
               <Field label="Text under the heading"><Textarea rows={4} value={form.site_hero_subtitle} onChange={set('site_hero_subtitle')} /></Field>
               <Field label="City"><Input value={form.site_city} onChange={set('site_city')} placeholder="Solapur" /></Field>
             </div>
