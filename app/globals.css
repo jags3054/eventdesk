@@ -46,3 +46,15 @@ body { @apply bg-slate-50 text-slate-900 antialiased; }
   /* Letterhead footer sits at the bottom of every printed page */
   .quote-footer { position: fixed; left: 0; right: 0; bottom: 0; }
 }
+
+/* ---------- Phones & tablets: finger-friendly controls ---------- */
+@media (max-width: 767px) {
+  /* :where() keeps specificity at 0 so any explicit size utility still wins */
+  :where(button:not(.touch-exempt)) { min-height: 36px; min-width: 36px; }
+  :where(input:not([type="checkbox"]):not([type="radio"]):not([type="file"]):not([type="range"]), select) { min-height: 40px; }
+  /* iOS Safari zooms the page when a field under 16px is focused */
+  :where(input, select, textarea) { font-size: 16px; }
+}
+@media (max-width: 767px) and (hover: none) {
+  :where(a, button) { -webkit-tap-highlight-color: transparent; }
+}

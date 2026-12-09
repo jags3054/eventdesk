@@ -26,20 +26,20 @@ export function Letterhead({ b }) {
   if (b.header_image_url) return <img src={b.header_image_url} alt="" className="block w-full" />;
   const services = String(b.services_line || '').split(/[•,|]/).map((s) => s.trim()).filter(Boolean);
   return (
-    <div className="flex items-start justify-between gap-6 px-[14mm] pb-4 pt-5" style={{ background: BEIGE }}>
-      <div className="flex items-center gap-3">
-        {b.logo_url && <img src={b.logo_url} alt="" className="h-16 w-auto object-contain" />}
+    <div className="flex flex-col items-start justify-between gap-3 px-4 pb-4 pt-5 sm:flex-row sm:gap-6 sm:px-[14mm] print:flex-row print:gap-6 print:px-[14mm]" style={{ background: BEIGE }}>
+      <div className="flex min-w-0 items-center gap-3">
+        {b.logo_url && <img src={b.logo_url} alt="" className="h-12 w-auto shrink-0 object-contain sm:h-16 print:h-16" />}
         <div>
-          <div className="text-[30px] font-light uppercase leading-none tracking-[0.12em] text-slate-800" style={{ fontFamily: 'Georgia, "Times New Roman", serif' }}>
+          <div className="break-words text-[22px] font-light uppercase leading-none tracking-[0.08em] text-slate-800 sm:text-[30px] sm:tracking-[0.12em] print:text-[30px] print:tracking-[0.12em]" style={{ fontFamily: 'Georgia, "Times New Roman", serif' }}>
             {b.business_name}
           </div>
           {b.tagline && <div className="mt-1 text-[10px] uppercase tracking-[0.25em] text-slate-600">{b.tagline}</div>}
         </div>
       </div>
-      <div className="text-right">
+      <div className="sm:text-right print:text-right">
         {b.phone && <div className="text-[13px] font-medium text-[#8a6a4f]">&#9742; {b.phone}</div>}
         {services.length > 0 && (
-          <div className="mt-5 grid grid-cols-3 gap-x-4 text-left text-[9px] uppercase tracking-wide text-slate-600">
+          <div className="mt-2 grid grid-cols-2 gap-x-4 text-left sm:mt-5 sm:grid-cols-3 print:mt-5 print:grid-cols-3 text-[9px] uppercase tracking-wide text-slate-600">
             {services.map((s) => <span key={s}>&bull; {s}</span>)}
           </div>
         )}
@@ -67,7 +67,7 @@ export function PrintFrame({ business, children }) {
     <div className="quote-doc bg-white text-[14px] leading-[1.55] text-black" style={{ fontFamily: 'Calibri, Carlito, "Segoe UI", Arial, sans-serif' }}>
       <table className="w-full border-collapse">
         <thead><tr><td className="p-0"><Letterhead b={b} /></td></tr></thead>
-        <tbody><tr><td className="px-[14mm] pb-8 pt-3 align-top">{children}</td></tr></tbody>
+        <tbody><tr><td className="px-4 pb-8 pt-3 align-top sm:px-[14mm] print:px-[14mm]">{children}</td></tr></tbody>
         <tfoot className="hidden print:table-footer-group"><tr><td className="p-0"><div style={{ height: FOOTER_HEIGHT }} /></td></tr></tfoot>
       </table>
       <div className="quote-footer"><Footer b={b} /></div>
@@ -113,7 +113,7 @@ export default function QuotationDocument({ quotation, items, images = [], lead,
         </thead>
         <tbody>
           <tr>
-            <td className="px-[14mm] pb-8 pt-3 align-top">
+            <td className="px-4 pb-8 pt-3 align-top sm:px-[14mm] print:px-[14mm]">
               <h1 className="text-center text-[22px] font-bold underline underline-offset-4">
                 {isInvoice ? (num(q.gst_percent) > 0 ? 'Tax Invoice' : 'Invoice') : 'Quotation'}
               </h1>

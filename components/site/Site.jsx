@@ -169,7 +169,7 @@ function EnquiryForm({ site, phoneForWa }) {
   };
 
   const input = 'w-full border-0 border-b border-[#d9c3a0] bg-transparent px-0 py-3 text-[16px] text-[#2b1a16] outline-none transition placeholder:text-[#a89383] focus:border-[#9c7433]';
-  const label = 'block text-[10px] font-semibold uppercase tracking-[0.3em] text-[#9c7433]';
+  const label = 'block text-[11px] font-semibold uppercase tracking-[0.3em] text-[#9c7433]';
 
   if (state === 'done') {
     return (
@@ -308,19 +308,19 @@ export default function Site({ site }) {
           <div className="text-center">
             <img src={logo} alt="" className="mx-auto h-24 w-24 [animation:introLogo_1.4s_ease-out_both]" />
             <div className="gold-text mt-6 text-4xl uppercase [animation:introLogo_1.6s_ease-out_both,shimmer_3s_linear_infinite] sm:text-5xl" style={display}>{name}</div>
-            <div className="mt-3 text-[10px] uppercase tracking-[0.5em] text-[#ecd49b]/80">{tagline}</div>
+            <div className="mt-3 text-[11px] uppercase tracking-[0.5em] text-[#ecd49b]/80">{tagline}</div>
           </div>
         </div>
       )}
 
       {/* ============ Header ============ */}
       <header className={`fixed inset-x-0 top-0 z-50 transition-all duration-700 ${solid ? 'bg-[#2a0a12]/92 shadow-[0_10px_40px_-10px_rgba(0,0,0,0.5)] backdrop-blur-xl' : 'bg-gradient-to-b from-black/50 to-transparent'}`}>
-        <div className="mx-auto flex max-w-[1400px] items-center justify-between gap-6 px-5 py-3 lg:px-10">
-          <a href="#top" className="flex shrink-0 items-center gap-3">
-            <img src={logo} alt={`${name} logo`} className={`object-contain transition-all duration-700 ${solid ? 'h-11 w-11' : 'h-14 w-14'}`} />
+        <div className="mx-auto flex max-w-[1400px] items-center justify-between gap-3 px-4 py-3 sm:px-5 lg:px-10">
+          <a href="#top" className="flex min-w-0 items-center gap-2.5 sm:gap-3">
+            <img src={logo} alt={`${name} logo`} className={`object-contain transition-all duration-700 shrink-0 ${solid ? 'h-10 w-10 sm:h-11 sm:w-11' : 'h-12 w-12 sm:h-14 sm:w-14'}`} />
             <div className="leading-none">
-              <div className="gold-text text-[24px] uppercase tracking-[0.22em] sm:text-[26px]" style={display}>{name}</div>
-              <div className="mt-1.5 text-[8.5px] uppercase tracking-[0.42em] text-[#f4e9df]/75">{tagline}</div>
+              <div className="gold-text text-[21px] uppercase tracking-[0.18em] sm:text-[26px] sm:tracking-[0.22em]" style={display}>{name}</div>
+              <div className="mt-1.5 truncate text-[11px] uppercase tracking-[0.2em] text-[#f4e9df]/75 sm:tracking-[0.42em]">{tagline}</div>
             </div>
           </a>
           <nav className="hidden items-center gap-1 rounded-full border border-[#ecd49b]/20 bg-black/15 px-2 py-1.5 backdrop-blur lg:flex">
@@ -332,10 +332,10 @@ export default function Site({ site }) {
             <Link href="/login?as=staff" className="rounded-full px-4 py-2.5 text-[12.5px] text-[#f4e9df]/80 transition hover:text-white">Staff login</Link>
             <a href="#enquire" className="gold-bg rounded-full px-6 py-3 text-[11px] font-semibold uppercase tracking-[0.22em] text-[#2a0a12] shadow-lg shadow-black/20 transition hover:brightness-110">Book consultation</a>
           </div>
-          <button onClick={() => setMenu(!menu)} className="text-[#ecd49b] lg:hidden" aria-label="Menu"><Icon name={menu ? 'close' : 'menu'} className="h-7 w-7" /></button>
+          <button onClick={() => setMenu(!menu)} className="-mr-2 flex h-11 w-11 shrink-0 items-center justify-center text-[#ecd49b] lg:hidden" aria-label="Menu" aria-expanded={menu}><Icon name={menu ? 'close' : 'menu'} className="h-7 w-7" /></button>
         </div>
         {menu && (
-          <div className="border-t border-[#ecd49b]/15 px-6 pb-8 pt-2 lg:hidden" style={{ background: C.wine }}>
+          <div className="max-h-[calc(100dvh-72px)] overflow-y-auto border-t border-[#ecd49b]/15 px-6 pb-8 pt-2 lg:hidden" style={{ background: C.wine }}>
             {links.map(([h, l]) => (
               <a key={h} href={h} onClick={() => setMenu(false)} className="block border-b border-[#ecd49b]/10 py-4 text-3xl font-light text-[#fbf6ee]" style={serif}>{l}</a>
             ))}
@@ -359,7 +359,7 @@ export default function Site({ site }) {
         <div className="relative mx-auto grid min-h-[100svh] max-w-[1400px] items-center gap-12 px-5 pb-20 pt-32 lg:grid-cols-12 lg:px-10">
           {/* Words */}
           <div className="text-center lg:col-span-6 lg:text-left">
-            <div className="mb-8 inline-flex items-center gap-3 rounded-full border border-[#ecd49b]/30 bg-white/5 px-5 py-2 text-[9.5px] uppercase tracking-[0.25em] text-[#ecd49b] backdrop-blur sm:text-[10.5px] sm:tracking-[0.4em] [animation:rise_1s_ease-out_.2s_both]">
+            <div className="mb-8 inline-flex items-center gap-3 rounded-full border border-[#ecd49b]/30 bg-white/5 px-5 py-2 text-[11px] uppercase tracking-[0.25em] text-[#ecd49b] backdrop-blur sm:text-[11px] sm:tracking-[0.4em] [animation:rise_1s_ease-out_.2s_both]">
               <Lotus className="h-3.5 w-6" /> {city} · Weddings & Celebrations
             </div>
             <div className="gold-text whitespace-nowrap text-[clamp(44px,11vw,64px)] uppercase leading-none tracking-[0.06em] sm:text-[clamp(64px,9vw,84px)] lg:text-[clamp(64px,6.2vw,96px)] [animation:rise_1.2s_ease-out_.35s_both,shimmer_6s_linear_infinite]" style={display}>
@@ -401,13 +401,13 @@ export default function Site({ site }) {
               </div>
             </div>
             <div className="absolute right-[6%] top-[6%] rounded-2xl border border-[#ecd49b]/30 bg-[#2a0a12]/70 px-5 py-4 text-left backdrop-blur-md [animation:floaty_7s_ease-in-out_infinite]" style={par(40)}>
-              <div className="text-[10px] uppercase tracking-[0.3em] text-[#ecd49b]">Everything</div>
+              <div className="text-[11px] uppercase tracking-[0.3em] text-[#ecd49b]">Everything</div>
               <div className="text-2xl font-light italic text-white" style={serif}>under one roof</div>
             </div>
           </div>
         </div>
 
-        <a href="#about" className="absolute bottom-8 left-1/2 flex -translate-x-1/2 flex-col items-center gap-2 text-[10px] uppercase tracking-[0.4em] text-[#ecd49b]/70">
+        <a href="#about" className="absolute bottom-8 left-1/2 flex -translate-x-1/2 flex-col items-center gap-2 text-[11px] uppercase tracking-[0.4em] text-[#ecd49b]/70">
           Scroll <span className="h-10 w-px origin-top bg-[#ecd49b]/60 [animation:drawLine_2s_ease-in-out_infinite]" />
         </a>
       </section>
@@ -442,7 +442,7 @@ export default function Site({ site }) {
             </div>
             <div className="absolute -left-4 top-10 rounded-2xl px-6 py-5 text-center shadow-xl sm:-left-10" style={{ background: C.wine }}>
               <div className="gold-text text-4xl" style={display}>{city}</div>
-              <div className="mt-1 text-[9.5px] uppercase tracking-[0.35em] text-[#f4e9df]/70">& nearby cities</div>
+              <div className="mt-1 text-[11px] uppercase tracking-[0.35em] text-[#f4e9df]/70">& nearby cities</div>
             </div>
           </Reveal>
           <Reveal delay={150}>
@@ -495,7 +495,7 @@ export default function Site({ site }) {
                     </div>
                   ))}
                   <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 to-transparent p-8 pt-24">
-                    <div className="text-[10px] uppercase tracking-[0.4em] text-[#ecd49b]">{SERVICES[svc].line}</div>
+                    <div className="text-[11px] uppercase tracking-[0.4em] text-[#ecd49b]">{SERVICES[svc].line}</div>
                     <div className="mt-2 text-4xl font-light text-white" style={serif}>{SERVICES[svc].title}</div>
                   </div>
                 </div>
@@ -522,7 +522,7 @@ export default function Site({ site }) {
               </div>
               <div className="mt-6 flex items-center justify-between">
                 <div>
-                  <div className="text-[10px] uppercase tracking-[0.35em] text-[#9c7433]">{c.tag}</div>
+                  <div className="text-[11px] uppercase tracking-[0.35em] text-[#9c7433]">{c.tag}</div>
                   <div className="mt-1 text-[28px] font-light text-[#2b1a16]" style={serif}>{c.title}</div>
                 </div>
                 <span className="text-2xl text-[#c9a35b]" style={display}>{String(i + 1).padStart(2, '0')}</span>
@@ -596,7 +596,7 @@ export default function Site({ site }) {
                   className={`group relative overflow-hidden ${big ? 'col-span-2 row-span-2 rounded-t-[999px]' : tall ? 'row-span-2 rounded-t-full' : 'rounded-3xl'}`}>
                   <Photo src={g.image_url} alt={g.title} className="absolute inset-0" imgClass="transition duration-[1.4s] group-hover:scale-110" />
                   <div className="absolute inset-0 flex flex-col justify-end bg-gradient-to-t from-black/80 via-black/10 to-transparent p-6 text-left opacity-90 transition duration-500 group-hover:opacity-100">
-                    {g.category && <div className="text-[10px] uppercase tracking-[0.35em] text-[#ecd49b]">{g.category}</div>}
+                    {g.category && <div className="text-[11px] uppercase tracking-[0.35em] text-[#ecd49b]">{g.category}</div>}
                     <div className="mt-1 translate-y-1 text-2xl font-light text-white transition duration-500 group-hover:translate-y-0" style={serif}>{g.title}</div>
                   </div>
                 </button>
@@ -702,23 +702,23 @@ export default function Site({ site }) {
           </div>
           <div className="grid gap-12 py-16 text-[14.5px] md:grid-cols-3">
             <div>
-              <div className="mb-5 text-[10.5px] uppercase tracking-[0.4em] text-[#ecd49b]">Visit</div>
+              <div className="mb-5 text-[11px] uppercase tracking-[0.4em] text-[#ecd49b]">Visit</div>
               <p className="whitespace-pre-line font-light leading-relaxed">{s.address || `${city}, Maharashtra`}</p>
             </div>
             <div>
-              <div className="mb-5 text-[10.5px] uppercase tracking-[0.4em] text-[#ecd49b]">Contact</div>
-              <ul className="space-y-2 font-light">
-                {phones.map((p) => <li key={p}><a href={`tel:${p.replace(/[^\d+]/g, '')}`} className="hover:text-white">{p}</a></li>)}
-                {s.email && <li><a href={`mailto:${s.email}`} className="break-all hover:text-white">{s.email}</a></li>}
+              <div className="mb-5 text-[11px] uppercase tracking-[0.4em] text-[#ecd49b]">Contact</div>
+              <ul className="space-y-0.5 font-light">
+                {phones.map((p) => <li key={p}><a href={`tel:${p.replace(/[^\d+]/g, '')}`} className="inline-block py-2 hover:text-white">{p}</a></li>)}
+                {s.email && <li><a href={`mailto:${s.email}`} className="inline-block break-all py-2 hover:text-white">{s.email}</a></li>}
               </ul>
             </div>
             <div>
-              <div className="mb-5 text-[10.5px] uppercase tracking-[0.4em] text-[#ecd49b]">Explore</div>
-              <ul className="grid grid-cols-2 gap-2 font-light">
-                {links.map(([h, l]) => <li key={h}><a href={h} className="hover:text-white">{l}</a></li>)}
-                <li><a href="#enquire" className="hover:text-white">Enquire</a></li>
-                <li><Link href="/login?as=staff" className="hover:text-white">Staff login</Link></li>
-                <li><Link href="/login?as=admin" className="hover:text-white">Admin login</Link></li>
+              <div className="mb-5 text-[11px] uppercase tracking-[0.4em] text-[#ecd49b]">Explore</div>
+              <ul className="grid grid-cols-2 gap-x-4 font-light">
+                {links.map(([h, l]) => <li key={h}><a href={h} className="inline-block py-2 hover:text-white">{l}</a></li>)}
+                <li><a href="#enquire" className="inline-block py-2 hover:text-white">Enquire</a></li>
+                <li><Link href="/login?as=staff" className="inline-block py-2 hover:text-white">Staff login</Link></li>
+                <li><Link href="/login?as=admin" className="inline-block py-2 hover:text-white">Admin login</Link></li>
               </ul>
             </div>
           </div>

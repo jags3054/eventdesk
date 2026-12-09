@@ -71,11 +71,11 @@ export function Select({ options = [], placeholder, ...props }) {
 
 export function Card({ title, action, children, className = '' }) {
   return (
-    <section className={`rounded-xl border border-slate-200 bg-white ${className}`}>
+    <section className={`min-w-0 rounded-xl border border-slate-200 bg-white ${className}`}>
       {(title || action) && (
         <div className="flex items-center justify-between gap-2 border-b border-slate-100 px-4 py-3">
-          <h2 className="font-semibold text-slate-900">{title}</h2>
-          {action}
+          <h2 className="min-w-0 font-semibold text-slate-900">{title}</h2>
+          {action && <div className="shrink-0">{action}</div>}
         </div>
       )}
       <div className="p-4">{children}</div>

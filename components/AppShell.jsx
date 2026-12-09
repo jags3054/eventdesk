@@ -154,24 +154,27 @@ export default function AppShell({ children }) {
           </div>
         </aside>
 
-        <header className="sticky top-0 z-30 flex items-center justify-between border-b border-slate-200 bg-white px-4 py-3 lg:hidden print:hidden">
+        <header className="sticky top-0 z-30 flex items-center justify-between border-b border-slate-200 bg-white h-[65px] px-4 lg:hidden print:hidden">
           <div className="flex min-w-0 items-center gap-2">
             <img src="/icon.svg" alt="" className="h-7 w-7" />
             <span className="truncate font-bold text-slate-900">{businessName}</span>
           </div>
-          <button onClick={() => setMenuOpen(!menuOpen)} className="rounded-lg p-2 text-slate-600 hover:bg-slate-100" aria-label="Menu">
+          <button onClick={() => setMenuOpen(!menuOpen)} className="-mr-1 flex h-11 w-11 items-center justify-center rounded-lg text-slate-600 hover:bg-slate-100" aria-label="Menu" aria-expanded={menuOpen}>
             <Icon d={I.menu} />
           </button>
         </header>
+        {menuOpen && <div className="fixed inset-0 top-[65px] z-20 bg-slate-900/30 lg:hidden print:hidden" onClick={() => setMenuOpen(false)} />}
         {menuOpen && (
-          <div className="fixed inset-x-0 top-[57px] z-30 max-h-[80vh] overflow-y-auto border-b border-slate-200 bg-white p-3 shadow-lg lg:hidden">
-            {nav.map((n) => (
-              <Link key={n.href} href={n.href} className="flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium text-slate-700 hover:bg-slate-50">
-                <Icon d={n.icon} />
-                {n.label}
-              </Link>
-            ))}
-            <div className="mt-1 border-t border-slate-100 px-3 pt-2 text-xs text-slate-500">
+          <div className="fixed inset-x-0 top-[65px] z-30 max-h-[calc(100dvh-65px-env(safe-area-inset-bottom))] overflow-y-auto border-b border-slate-200 bg-white p-3 shadow-lg lg:hidden print:hidden">
+            <div className="grid grid-cols-2 gap-1">
+              {nav.map((n) => (
+                <Link key={n.href} href={n.href} className={`flex min-h-[44px] items-center gap-2.5 rounded-lg px-3 py-2.5 text-sm font-medium hover:bg-slate-50 ${isActive(pathname, n.href) ? 'bg-brand-50 text-brand-700' : 'text-slate-700'}`}>
+                  <Icon d={n.icon} />
+                  <span className="truncate">{n.label}</span>
+                </Link>
+              ))}
+            </div>
+            <div className="mt-2 border-t border-slate-100 px-3 pt-3 text-xs text-slate-500">
               {member.name || session.user.email} · {isAdmin ? 'Admin' : 'Employee'} · <Link href="/account" className="text-brand-700">My account</Link>
             </div>
             <button onClick={signOut} className="w-full rounded-lg px-3 py-2.5 text-left text-sm font-medium text-brand-700 hover:bg-slate-50">
@@ -180,7 +183,7 @@ export default function AppShell({ children }) {
           </div>
         )}
 
-        <main className="px-4 pb-24 pt-5 lg:ml-60 lg:px-8 lg:pb-10 lg:pt-8 print:m-0 print:p-0">
+        <main className="px-4 pb-[calc(6rem+env(safe-area-inset-bottom))] pt-5 lg:ml-60 lg:px-8 lg:pb-10 lg:pt-8 print:m-0 print:p-0">
           <div className="mx-auto max-w-6xl print:max-w-none">
             {blocked ? (
               <div className="rounded-xl border border-slate-200 bg-white p-8 text-center text-slate-600">This page is for admins only.</div>
@@ -190,12 +193,12 @@ export default function AppShell({ children }) {
           </div>
         </main>
 
-        <nav className="fixed inset-x-0 bottom-0 z-30 grid grid-cols-5 border-t border-slate-200 bg-white lg:hidden print:hidden">
+        <nav className="fixed inset-x-0 bottom-0 z-30 grid grid-cols-5 border-t border-slate-200 bg-white pb-[env(safe-area-inset-bottom)] lg:hidden print:hidden">
           {nav.filter((n) => mobileNav.includes(n.href)).map((n) => (
             <Link
               key={n.href}
               href={n.href}
-              className={`flex flex-col items-center gap-0.5 py-2 text-[11px] font-medium ${isActive(pathname, n.href) ? 'text-brand-700' : 'text-slate-500'}`}
+              className={`flex min-w-0 flex-col items-center gap-0.5 px-0.5 py-2 text-[11px] font-medium ${isActive(pathname, n.href) ? 'text-brand-700' : 'text-slate-500'}`}
             >
               <Icon d={n.icon} />
               {n.label}

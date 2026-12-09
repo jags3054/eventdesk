@@ -161,7 +161,7 @@ export default function Dashboard() {
                   <li key={x.id}>
                     <Link href={`/leads/${x.lead.id}?tab=payments`} className="flex items-center justify-between gap-3 py-2.5">
                       <div className="min-w-0">
-                        <div className="flex items-center gap-2"><span className="font-medium">{x.lead.customer_name}</span><Badge className={PLAN_STATUS[x.status].color}>{PLAN_STATUS[x.status].label}</Badge></div>
+                        <div className="flex min-w-0 items-center gap-2"><span className="truncate font-medium">{x.lead.customer_name}</span><Badge className={`shrink-0 ${PLAN_STATUS[x.status].color}`}>{PLAN_STATUS[x.status].label}</Badge></div>
                         <div className="truncate text-sm text-slate-500">{x.label}{x.due_date ? ` · due ${fmtDate(x.due_date)}` : ''}</div>
                       </div>
                       <span className="shrink-0 font-semibold text-amber-700">{money(x.remaining)}</span>
