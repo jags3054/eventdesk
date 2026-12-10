@@ -5,7 +5,6 @@ import { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { supabase } from '@/lib/supabase';
 import { loginToEmail } from '@/lib/env';
-import { IMG } from '@/components/site/images';
 
 const gold = '#a8834f';
 
@@ -64,7 +63,7 @@ export default function LoginPage() {
     <div className="grid min-h-screen bg-[#f7f3ec] lg:grid-cols-2">
       {/* Brand side */}
       <div className="relative hidden overflow-hidden bg-[#2b211a] lg:block">
-        <img src={site?.site_hero_image_url || IMG.heroStage} alt="" className="absolute inset-0 h-full w-full object-cover opacity-60" onError={(e) => { e.currentTarget.style.display = 'none'; }} />
+        {site?.site_hero_image_url && <img src={site.site_hero_image_url} alt="" className="absolute inset-0 h-full w-full object-cover opacity-60" onError={(e) => { e.currentTarget.style.display = 'none'; }} />}
         <div className="absolute inset-0 bg-gradient-to-br from-[#2b211a]/90 via-[#3b2c20]/70 to-[#a8834f]/40" />
         <div className="relative flex h-full flex-col justify-between p-12 text-[#f7f3ec]">
           <Link href="/" className="text-sm tracking-[0.3em] text-[#e8d9bf] hover:text-white">← BACK TO WEBSITE</Link>

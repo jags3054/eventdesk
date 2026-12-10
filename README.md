@@ -57,7 +57,7 @@ letterhead on every page → **Quotation** → To-block (name, Event, Venue, Dat
 1. Go to https://supabase.com, sign in and create a new project.
 2. Open **SQL Editor → New query**, paste everything from `supabase/schema.sql` and press **Run**.
    Running it again later resets all EventDesk data.
-   Already set up with real data? Run only the upgrade files you have not run yet (`upgrade-v3.sql` … `upgrade-v8.sql`, in order); they keep everything.
+   Already set up with real data? Run only the upgrade files you have not run yet (`upgrade-v3.sql` … `upgrade-v11.sql`, in order); they keep everything.
 3. Open **Authentication → Sign In / Providers → Email**. For quick testing you can turn off **Confirm email**.
 4. Open **Project Settings → API Keys** and copy the **Publishable key** and the **Secret key**. The project URL is in the **Connect** dialog.
 
@@ -121,3 +121,22 @@ supabase/schema.sql        Tables, security rules, share function, logo storage
 - Online payment links (Razorpay / UPI)
 - Invoices after the event
 - Reports: enquiries by source, lost reasons, revenue by month
+
+## Event videos on the website (v9)
+
+Run `supabase/upgrade-v9.sql` once. Then in the app open **Website → Event videos → + Add video**:
+
+- **Upload a video**: MP4 or MOV from your phone, up to 50 MB (about 1 minute of phone video). A cover photo is made automatically when the browser can read the video. Very long or 4K clips are better trimmed first, or sent to yourself on WhatsApp, which makes them smaller.
+- **Paste a link**: YouTube (including Shorts), Instagram reels/posts or Facebook videos. Best for long wedding films, because they don't use your Supabase storage.
+
+The home page shows a "Watch our celebrations" section (and a Videos menu link) as soon as one video is added. Supabase Free includes 1 GB of file storage in total, about 20 clips of 50 MB, so keep long films on YouTube or Instagram.
+
+## Home page photos come only from your uploads (v10)
+
+Run `supabase/upgrade-v10.sql` once (after v9). Every photo and video on the home page now comes from **Website** in the app. There are no stock photos.
+
+- **Event photos**: add each event you have done (name, category, place, date, a few words) and pick many photos at once from your phone. Photos are resized automatically to about 2000px before upload. The first photo is the cover; use "Make cover" to change it.
+- The **first event** in the list is featured near the top of the home page. Use the arrows to change the order.
+- The top **arch** fades through your main photo and the event covers.
+- **Service cards** use a photo from an event whose category matches (Wedding, Haldi, Mehendi, Sangeet, Reception, Engagement, Birthday, Corporate). Events in the **Catering** category fill the menus section.
+- With nothing uploaded yet, the page shows gold arch designs in place of photos, and the event, video and photo-strip sections stay hidden.
