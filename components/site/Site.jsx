@@ -1035,7 +1035,7 @@ export default function Site({ site }) {
           {s.map_url && <iframe src={s.map_url} title="Map" className="mt-10 h-64 w-full rounded-[20px] border-0 opacity-85" loading="lazy" referrerPolicy="no-referrer-when-downgrade" />}
           <div className="flex flex-col gap-1 py-6 text-[13px] text-[#f3e8dc]/45 sm:flex-row sm:justify-between">
             <span>© {new Date().getFullYear()} {name} {tagline}</span>
-            <span>Made with care in {city}</span>
+            <span>Desined by Capware Systems,{city}</span>
           </div>
         </div>
       </footer>
